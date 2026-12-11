@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIFT Browser — Report a Bug</title>
+<meta name="description" content="Report a bug or send a suggestion for RIFT Browser. No account, no registration required.">
+<meta name="robots" content="index, follow">
+<style>
+  :root{
+    --bg:#070a0f;--panel:#0d1420;--panel-2:#0b111b;--line:#1b2636;
+    --text:#cdd9e8;--muted:#7c8aa0;
+    --magenta:#ff2bd6;--cyan:#34d2ff;--green:#37e08a;--purple:#8a6bff;--danger:#ff5470;
+    --mono:'JetBrains Mono','Cascadia Code','Fira Code',ui-monospace,Consolas,'Courier New',monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(52,210,255,.08), transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, rgba(255,43,214,.07), transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.6;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 20px 64px}
+  .topbar{height:8px;border-radius:8px;margin-bottom:18px;
+    background:linear-gradient(90deg,var(--magenta),var(--cyan) 55%,var(--green));
+    box-shadow:0 0 22px rgba(52,210,255,.35);}
+
+  /* language bar */
+  .langbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .langbar button{
+    background:#0b1220;border:1px solid var(--line);color:var(--muted);
+    font-family:var(--mono);font-size:12px;letter-spacing:1px;
+    padding:6px 11px;border-radius:8px;cursor:pointer;transition:all .14s;
+  }
+  .langbar button:hover{color:var(--text);border-color:#2a3b52}
+  .langbar button.active{color:#06202a;background:var(--cyan);border-color:var(--cyan);
+    box-shadow:0 0 14px rgba(52,210,255,.4);font-weight:700}
+
+  header.hero{text-align:center;margin-bottom:26px}
+  .kicker{color:var(--magenta);letter-spacing:3px;font-size:12px;text-transform:uppercase;margin:0 0 10px}
+  .logo{font-size:34px;font-weight:700;letter-spacing:6px;margin:0;color:var(--cyan);text-shadow:0 0 18px rgba(52,210,255,.45)}
+  .logo span{color:var(--magenta);text-shadow:0 0 18px rgba(255,43,214,.45)}
+  h1.title{font-size:22px;margin:14px 0 8px;color:var(--text)}
+  .tagline{color:var(--green);font-size:12px;letter-spacing:2px;margin:0}
+  .lead{color:var(--muted);font-size:13.5px;margin:18px auto 0;max-width:620px}
+  .lead b{color:var(--green)}
+
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);
+    border-radius:14px;padding:26px 24px;margin-top:22px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  .section-label{display:flex;align-items:center;gap:10px;color:var(--cyan);font-size:12px;
+    letter-spacing:2px;text-transform:uppercase;margin:0 0 20px}
+  .section-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+
+  .field{margin-bottom:18px}
+  label{display:block;font-size:12.5px;color:var(--text);margin-bottom:7px;letter-spacing:.5px}
+  label .req{color:var(--magenta)}
+  .hint{color:var(--muted);font-size:11.5px;margin:6px 0 0}
+
+  input[type=text],input[type=email],textarea,select{
+    width:100%;background:#060a11;border:1px solid var(--line);border-radius:9px;color:var(--text);
+    font-family:var(--mono);font-size:14px;padding:11px 13px;outline:none;transition:border-color .15s, box-shadow .15s}
+  textarea{resize:vertical;min-height:110px}
+  input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(52,210,255,.12)}
+  select{appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);
+    background-position:calc(100% - 18px) center,calc(100% - 13px) center;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .row .field{flex:1;min-width:180px}
+  .hp{position:absolute!important;left:-9999px!important;opacity:0;height:0;width:0;overflow:hidden}
+  .h-captcha{margin:6px 0 20px}
+
+  .actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+  button.submit{background:linear-gradient(90deg,var(--magenta),var(--purple));color:#fff;border:none;border-radius:10px;
+    font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:1px;padding:13px 26px;cursor:pointer;
+    transition:transform .12s, box-shadow .15s, opacity .15s;box-shadow:0 6px 20px rgba(255,43,214,.28)}
+  button.submit:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(255,43,214,.4)}
+  button.submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .priv{color:var(--muted);font-size:11.5px}
+
+  #status{display:none;border-radius:11px;padding:18px;margin-top:4px;font-size:13.5px}
+  #status.show{display:block}
+  #status.ok{background:rgba(55,224,138,.08);border:1px solid rgba(55,224,138,.35);color:var(--green)}
+  #status.err{background:rgba(255,84,112,.08);border:1px solid rgba(255,84,112,.4);color:var(--danger)}
+  #status b{display:block;font-size:15px;margin-bottom:4px}
+  #status .muted{color:var(--muted)}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;line-height:1.9}
+  footer .cv{color:var(--text)}
+  footer code{color:var(--cyan);background:#0c131e;padding:2px 7px;border-radius:5px}
+  .corner{position:fixed;right:14px;bottom:10px;color:#223047;font-size:11px;letter-spacing:2px;user-select:none}
+  @media(max-width:520px){.logo{font-size:28px;letter-spacing:4px}.card{padding:22px 16px}.wrap{padding:18px 14px 56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"></div>
+
+  <div class="langbar" id="langbar">
+    <button data-lang="en" class="active">🇬🇧 EN</button>
+    <button data-lang="it">🇮🇹 IT</button>
+    <button data-lang="de">🇩🇪 DE</button>
+    <button data-lang="es">🇪🇸 ES</button>
+    <button data-lang="ru">🇷🇺 RU</button>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">// RIFT ENGINE · BUG TRACKER</p>
+    <p class="logo">[ <span>R</span>IFT ]</p>
+    <h1 class="title" data-i18n="title">Report a Bug or Suggestion</h1>
+    <p class="tagline" data-i18n="tagline">// PRIVATE · UNCENSORED · UNTRACKED</p>
+    <p class="lead" data-i18n-html="lead"></p>
+  </header>
+
+  <div class="card">
+    <p class="section-label" data-i18n="section">New report</p>
+
+    <form id="bugForm" novalidate>
+      <input type="hidden" name="access_key" value="584eed2b-39d5-46ca-8247-455e2fdbe19d">
+      <input type="hidden" name="subject" value="Nuova segnalazione RIFT Browser">
+      <input type="hidden" name="from_name" value="RIFT Bug Tracker">
+      <input type="hidden" name="Lingua segnalatore" id="langField" value="English">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+      <div class="row">
+        <div class="field">
+          <label><span data-i18n="type">Report type</span> <span class="req">*</span></label>
+          <select name="Tipo" required>
+            <option value="Bug" data-i18n="typeBug">Bug / something broken</option>
+            <option value="Suggerimento" data-i18n="typeSuggestion">Feature suggestion</option>
+            <option value="Prestazioni" data-i18n="typePerf">Performance / slowdown</option>
+            <option value="Altro" data-i18n="typeOther">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span data-i18n="severity">Severity (optional)</span></label>
+          <select name="Gravità">
+            <option value="" data-i18n="sevNone">—</option>
+            <option value="Bassa" data-i18n="sevLow">Low — minor annoyance</option>
+            <option value="Media" data-i18n="sevMed">Medium — affects use</option>
+            <option value="Alta" data-i18n="sevHigh">High — hard to use</option>
+            <option value="Crash / perdita dati" data-i18n="sevCrash">Crash / data loss</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span data-i18n="summary">Short summary</span> <span class="req">*</span></label>
+        <input type="text" name="Riepilogo" maxlength="120" required data-i18n-ph="summaryPh">
+      </div>
+
+      <div class="field">
+        <label><span data-i18n="desc">What happened?</span> <span class="req">*</span></label>
+        <textarea name="Descrizione" required data-i18n-ph="descPh"></textarea>
+      </div>
+
+      <div class="field">
+        <label><span data-i18n="steps">Steps to reproduce (very helpful for bugs)</span></label>
+        <textarea name="Passi per riprodurre" data-i18n-ph="stepsPh"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label><span data-i18n="version">RIFT version (see Settings)</span></label>
+          <input type="text" name="Versione RIFT" value="5.1.6" maxlength="20">
+        </div>
+        <div class="field">
+          <label><span data-i18n="os">Windows version (optional)</span></label>
+          <select name="Versione Windows">
+            <option value="" data-i18n="osNone">—</option>
+            <option value="Windows 11" data-i18n="osW11">Windows 11</option>
+            <option value="Windows 10" data-i18n="osW10">Windows 10</option>
+            <option value="Altra" data-i18n="osOther">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span data-i18n="email">Your email (optional — only if you want a reply)</span></label>
+        <input type="email" name="Email di risposta" data-i18n-ph="emailPh">
+        <p class="hint" data-i18n="emailHint">Not required. Never shared or used for anything except replying to this report.</p>
+      </div>
+
+      <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
+
+      <div class="actions">
+        <button type="submit" class="submit" id="submitBtn" data-i18n="submit">SEND REPORT →</button>
+        <span class="priv" data-i18n="privacy">🔒 Sent securely. No account created.</span>
+      </div>
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <footer>
+    <div><a href="https://github.com/ChipherVoid/rift-releases" target="_blank" rel="noopener" data-i18n="dlRift">⬇ Download RIFT</a>
+      &nbsp;·&nbsp; <a href="https://github.com/ChipherVoid/rift-releases/releases/latest" target="_blank" rel="noopener" data-i18n="latest">Latest release</a></div>
+    <div style="margin-top:10px">Created by <b class="cv">CipherVoid</b> &nbsp;·&nbsp; <code>ciphervoid@tutamail.com</code></div>
+  </footer>
+</div>
+<div class="corner">// RIFT</div>
+
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script>
+  const I18N = {
+    en:{title:"Report a Bug or Suggestion",tagline:"// PRIVATE · UNCENSORED · UNTRACKED",
+      lead:"Found something broken in <b>RIFT Browser</b>, or have an idea to make it better? Send it below. <b>No account, no sign-up, no tracking.</b> Leaving your email is optional — add it only if you want a reply.",
+      section:"New report",type:"Report type",typeBug:"🐞 Bug / something broken",typeSuggestion:"💡 Feature suggestion",typePerf:"⚡ Performance / slowdown",typeOther:"❔ Other",
+      severity:"Severity (optional)",sevNone:"—",sevLow:"Low — minor annoyance",sevMed:"Medium — affects use",sevHigh:"High — hard to use",sevCrash:"Crash / data loss",
+      summary:"Short summary",summaryPh:"e.g. AdBlock toggle doesn't stay on after restart",
+      desc:"What happened?",descPh:"Describe the problem or the idea. What did you expect, and what happened instead?",
+      steps:"Steps to reproduce (very helpful for bugs)",stepsPh:"1. Open RIFT\n2. Click ...\n3. ...",
+      version:"RIFT version (see Settings)",os:"Windows version (optional)",osNone:"—",osW11:"Windows 11",osW10:"Windows 10",osOther:"Other",
+      email:"Your email (optional — only if you want a reply)",emailPh:"you@example.com",
+      emailHint:"Not required. Never shared or used for anything except replying to this report.",
+      submit:"SEND REPORT →",sending:"SENDING…",privacy:"🔒 Sent securely. No account created.",
+      dlRift:"⬇ Download RIFT",latest:"Latest release",
+      okTitle:"✓ Report sent — thank you!",okMsg:"Your report reached the RIFT developer. If you left an email, you may get a reply. You can close this page.",
+      errTitle:"Something went wrong",errMsg:"Please try again in a moment.",
+      netErrTitle:"Network error",netErrMsg:"Could not send the report. Check your connection and try again.",
+      capTitle:"Please complete the captcha",capMsg:"The anti-spam check above must be solved before sending."},
+
+    it:{title:"Segnala un bug o un suggerimento",tagline:"// PRIVATO · SENZA CENSURA · NON TRACCIATO",
+      lead:"Hai trovato qualcosa che non funziona in <b>RIFT Browser</b>, o hai un'idea per migliorarlo? Scrivila qui sotto. <b>Nessun account, nessuna registrazione, nessun tracciamento.</b> Lasciare l'email è facoltativo — mettila solo se vuoi una risposta.",
+      section:"Nuova segnalazione",type:"Tipo di segnalazione",typeBug:"🐞 Bug / qualcosa non funziona",typeSuggestion:"💡 Suggerimento / nuova funzione",typePerf:"⚡ Prestazioni / rallentamenti",typeOther:"❔ Altro",
+      severity:"Gravità (facoltativo)",sevNone:"—",sevLow:"Bassa — piccolo fastidio",sevMed:"Media — compromette l'uso",sevHigh:"Alta — difficile da usare",sevCrash:"Crash / perdita di dati",
+      summary:"Riepilogo breve",summaryPh:"es. l'interruttore AdBlock non resta attivo dopo il riavvio",
+      desc:"Cosa è successo?",descPh:"Descrivi il problema o l'idea. Cosa ti aspettavi e cosa è successo invece?",
+      steps:"Passi per riprodurre (molto utile per i bug)",stepsPh:"1. Apri RIFT\n2. Clicca ...\n3. ...",
+      version:"Versione RIFT (vedi Impostazioni)",os:"Versione Windows (facoltativo)",osNone:"—",osW11:"Windows 11",osW10:"Windows 10",osOther:"Altro",
+      email:"La tua email (facoltativo — solo se vuoi risposta)",emailPh:"tu@esempio.com",
+      emailHint:"Non obbligatoria. Mai condivisa né usata per altro se non per rispondere a questa segnalazione.",
+      submit:"INVIA SEGNALAZIONE →",sending:"INVIO IN CORSO…",privacy:"🔒 Inviato in sicurezza. Nessun account creato.",
+      dlRift:"⬇ Scarica RIFT",latest:"Ultima versione",
+      okTitle:"✓ Segnalazione inviata — grazie!",okMsg:"La tua segnalazione è arrivata allo sviluppatore di RIFT. Se hai lasciato un'email, potresti ricevere una risposta. Puoi chiudere questa pagina.",
+      errTitle:"Qualcosa è andato storto",errMsg:"Riprova tra un momento.",
+      netErrTitle:"Errore di rete",netErrMsg:"Impossibile inviare la segnalazione. Controlla la connessione e riprova.",
+      capTitle:"Completa il captcha",capMsg:"Devi risolvere il controllo anti-spam qui sopra prima di inviare."},
+
+    de:{title:"Fehler oder Vorschlag melden",tagline:"// PRIVAT · UNZENSIERT · OHNE TRACKING",
+      lead:"Etwas funktioniert in <b>RIFT Browser</b> nicht, oder hast du eine Idee zur Verbesserung? Schick sie unten. <b>Kein Konto, keine Anmeldung, kein Tracking.</b> Deine E-Mail ist optional — nur angeben, wenn du eine Antwort möchtest.",
+      section:"Neue Meldung",type:"Art der Meldung",typeBug:"🐞 Fehler / etwas kaputt",typeSuggestion:"💡 Funktionsvorschlag",typePerf:"⚡ Leistung / Verlangsamung",typeOther:"❔ Sonstiges",
+      severity:"Schweregrad (optional)",sevNone:"—",sevLow:"Gering — kleine Störung",sevMed:"Mittel — beeinträchtigt die Nutzung",sevHigh:"Hoch — schwer nutzbar",sevCrash:"Absturz / Datenverlust",
+      summary:"Kurze Zusammenfassung",summaryPh:"z. B. AdBlock-Schalter bleibt nach Neustart nicht an",
+      desc:"Was ist passiert?",descPh:"Beschreibe das Problem oder die Idee. Was hast du erwartet und was ist stattdessen passiert?",
+      steps:"Schritte zum Reproduzieren (sehr hilfreich bei Fehlern)",stepsPh:"1. RIFT öffnen\n2. Klicke ...\n3. ...",
+      version:"RIFT-Version (siehe Einstellungen)",os:"Windows-Version (optional)",osNone:"—",osW11:"Windows 11",osW10:"Windows 10",osOther:"Andere",
+      email:"Deine E-Mail (optional — nur für eine Antwort)",emailPh:"du@beispiel.com",
+      emailHint:"Nicht erforderlich. Wird niemals geteilt oder für etwas anderes als die Antwort auf diese Meldung verwendet.",
+      submit:"MELDUNG SENDEN →",sending:"WIRD GESENDET…",privacy:"🔒 Sicher gesendet. Kein Konto erstellt.",
+      dlRift:"⬇ RIFT herunterladen",latest:"Neueste Version",
+      okTitle:"✓ Meldung gesendet — danke!",okMsg:"Deine Meldung hat den RIFT-Entwickler erreicht. Wenn du eine E-Mail hinterlassen hast, bekommst du eventuell eine Antwort. Du kannst diese Seite schließen.",
+      errTitle:"Etwas ist schiefgelaufen",errMsg:"Bitte versuche es gleich noch einmal.",
+      netErrTitle:"Netzwerkfehler",netErrMsg:"Meldung konnte nicht gesendet werden. Prüfe deine Verbindung und versuche es erneut.",
+      capTitle:"Bitte das Captcha lösen",capMsg:"Die Anti-Spam-Prüfung oben muss vor dem Senden gelöst werden."},
+
+    es:{title:"Reportar un error o sugerencia",tagline:"// PRIVADO · SIN CENSURA · SIN RASTREO",
+      lead:"¿Algo no funciona en <b>RIFT Browser</b> o tienes una idea para mejorarlo? Envíalo abajo. <b>Sin cuenta, sin registro, sin rastreo.</b> Dejar tu correo es opcional — ponlo solo si quieres respuesta.",
+      section:"Nuevo reporte",type:"Tipo de reporte",typeBug:"🐞 Error / algo no funciona",typeSuggestion:"💡 Sugerencia de función",typePerf:"⚡ Rendimiento / lentitud",typeOther:"❔ Otro",
+      severity:"Gravedad (opcional)",sevNone:"—",sevLow:"Baja — molestia menor",sevMed:"Media — afecta el uso",sevHigh:"Alta — difícil de usar",sevCrash:"Cierre inesperado / pérdida de datos",
+      summary:"Resumen breve",summaryPh:"p. ej. el botón de AdBlock no se mantiene activo tras reiniciar",
+      desc:"¿Qué pasó?",descPh:"Describe el problema o la idea. ¿Qué esperabas y qué pasó en su lugar?",
+      steps:"Pasos para reproducir (muy útil para errores)",stepsPh:"1. Abre RIFT\n2. Haz clic en ...\n3. ...",
+      version:"Versión de RIFT (ver Ajustes)",os:"Versión de Windows (opcional)",osNone:"—",osW11:"Windows 11",osW10:"Windows 10",osOther:"Otra",
+      email:"Tu correo (opcional — solo si quieres respuesta)",emailPh:"tu@ejemplo.com",
+      emailHint:"No es obligatorio. Nunca se comparte ni se usa para nada salvo responder a este reporte.",
+      submit:"ENVIAR REPORTE →",sending:"ENVIANDO…",privacy:"🔒 Enviado de forma segura. No se crea ninguna cuenta.",
+      dlRift:"⬇ Descargar RIFT",latest:"Última versión",
+      okTitle:"✓ Reporte enviado — ¡gracias!",okMsg:"Tu reporte llegó al desarrollador de RIFT. Si dejaste un correo, puede que recibas respuesta. Puedes cerrar esta página.",
+      errTitle:"Algo salió mal",errMsg:"Inténtalo de nuevo en un momento.",
+      netErrTitle:"Error de red",netErrMsg:"No se pudo enviar el reporte. Revisa tu conexión e inténtalo de nuevo.",
+      capTitle:"Completa el captcha",capMsg:"Debes resolver la verificación anti-spam de arriba antes de enviar."},
+
+    ru:{title:"Сообщить об ошибке или предложении",tagline:"// ПРИВАТНО · БЕЗ ЦЕНЗУРЫ · БЕЗ СЛЕЖКИ",
+      lead:"Что-то не работает в <b>RIFT Browser</b> или есть идея по улучшению? Отправьте ниже. <b>Без аккаунта, без регистрации, без слежки.</b> Email указывать необязательно — оставьте его, только если хотите получить ответ.",
+      section:"Новое сообщение",type:"Тип сообщения",typeBug:"🐞 Ошибка / что-то сломалось",typeSuggestion:"💡 Предложение функции",typePerf:"⚡ Производительность / замедление",typeOther:"❔ Другое",
+      severity:"Серьёзность (необязательно)",sevNone:"—",sevLow:"Низкая — мелкое неудобство",sevMed:"Средняя — мешает работе",sevHigh:"Высокая — трудно пользоваться",sevCrash:"Сбой / потеря данных",
+      summary:"Краткое описание",summaryPh:"напр. переключатель AdBlock не остаётся включённым после перезапуска",
+      desc:"Что произошло?",descPh:"Опишите проблему или идею. Что вы ожидали и что произошло вместо этого?",
+      steps:"Шаги для воспроизведения (очень помогает при ошибках)",stepsPh:"1. Откройте RIFT\n2. Нажмите ...\n3. ...",
+      version:"Версия RIFT (см. Настройки)",os:"Версия Windows (необязательно)",osNone:"—",osW11:"Windows 11",osW10:"Windows 10",osOther:"Другая",
+      email:"Ваш email (необязательно — только для ответа)",emailPh:"you@example.com",
+      emailHint:"Необязательно. Никогда не передаётся и не используется ни для чего, кроме ответа на это сообщение.",
+      submit:"ОТПРАВИТЬ →",sending:"ОТПРАВКА…",privacy:"🔒 Отправлено безопасно. Аккаунт не создаётся.",
+      dlRift:"⬇ Скачать RIFT",latest:"Последняя версия",
+      okTitle:"✓ Сообщение отправлено — спасибо!",okMsg:"Ваше сообщение дошло до разработчика RIFT. Если вы оставили email, возможно, вы получите ответ. Эту страницу можно закрыть.",
+      errTitle:"Что-то пошло не так",errMsg:"Попробуйте ещё раз через момент.",
+      netErrTitle:"Ошибка сети",netErrMsg:"Не удалось отправить сообщение. Проверьте соединение и попробуйте снова.",
+      capTitle:"Пройдите капчу",capMsg:"Перед отправкой нужно пройти проверку на спам выше."}
+  };
+
+  let lang = 'en';
+  try{ const s = localStorage.getItem('rift_report_lang'); if(s && I18N[s]) lang = s; }catch(_){}
+
+  function applyLang(l){
+    lang = l;
+    const d = I18N[l];
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k = el.getAttribute('data-i18n'); if(d[k]!==undefined) el.textContent = d[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+      const k = el.getAttribute('data-i18n-html'); if(d[k]!==undefined) el.innerHTML = d[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+      const k = el.getAttribute('data-i18n-ph'); if(d[k]!==undefined) el.setAttribute('placeholder', d[k]);
+    });
+    document.querySelectorAll('#langbar button').forEach(b=>{
+      b.classList.toggle('active', b.getAttribute('data-lang')===l);
+    });
+    const lf = document.getElementById('langField');
+    if(lf){ lf.value = ({en:"English",it:"Italiano",de:"Deutsch",es:"Español",ru:"Русский"})[l] || l; }
+    try{ localStorage.setItem('rift_report_lang', l); }catch(_){}
+  }
+
+  document.querySelectorAll('#langbar button').forEach(b=>{
+    b.addEventListener('click', ()=> applyLang(b.getAttribute('data-lang')));
+  });
+  applyLang(lang);
+
+  const form = document.getElementById('bugForm');
+  const btn = document.getElementById('submitBtn');
+  const statusBox = document.getElementById('status');
+
+  function setStatus(kind, title, msg){
+    statusBox.className = 'show ' + kind;
+    statusBox.innerHTML = '<b></b><span class="muted"></span>';
+    statusBox.querySelector('b').textContent = title;
+    statusBox.querySelector('.muted').textContent = msg;
+    statusBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = I18N[lang];
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    const captcha = form.querySelector('textarea[name="h-captcha-response"]');
+    if(!captcha || !captcha.value){ setStatus('err', d.capTitle, d.capMsg); return; }
+
+    btn.disabled = true; const original = btn.textContent; btn.textContent = d.sending;
+    try{
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form)
+      });
+      const data = await res.json();
+      if(data.success){
+        form.reset();
+        if(window.hcaptcha){ try{ hcaptcha.reset(); }catch(_){} }
+        form.style.display='none';
+        document.querySelector('.section-label').style.display='none';
+        setStatus('ok', d.okTitle, d.okMsg);
+      } else {
+        setStatus('err', d.errTitle, (data.message || d.errMsg));
+        btn.disabled=false; btn.textContent=original;
+      }
+    }catch(err){
+      setStatus('err', d.netErrTitle, d.netErrMsg);
+      btn.disabled=false; btn.textContent=original;
+    }
+  });
+</script>
+</body>
+</html>
