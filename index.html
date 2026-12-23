@@ -185,7 +185,6 @@
         <p class="hint" data-i18n="emailHint">Not required. Never shared or used for anything except replying to this report.</p>
       </div>
 
-      <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
 
       <div class="actions">
         <button type="submit" class="submit" id="submitBtn" data-i18n="submit">SEND REPORT →</button>
@@ -204,7 +203,6 @@
 </div>
 <div class="corner">// RIFT</div>
 
-<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 <script>
   const I18N = {
     en:{title:"Report a Bug or Suggestion",tagline:"// PRIVATE · UNCENSORED · UNTRACKED",
@@ -338,8 +336,6 @@
     e.preventDefault();
     const d = I18N[lang];
     if(!form.checkValidity()){ form.reportValidity(); return; }
-    const captcha = form.querySelector('textarea[name="h-captcha-response"]');
-    if(!captcha || !captcha.value){ setStatus('err', d.capTitle, d.capMsg); return; }
 
     btn.disabled = true; const original = btn.textContent; btn.textContent = d.sending;
     try{
@@ -349,7 +345,6 @@
       const data = await res.json();
       if(data.success){
         form.reset();
-        if(window.hcaptcha){ try{ hcaptcha.reset(); }catch(_){} }
         form.style.display='none';
         document.querySelector('.section-label').style.display='none';
         setStatus('ok', d.okTitle, d.okMsg);
